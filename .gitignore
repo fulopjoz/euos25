@@ -1,0 +1,19 @@
+# features are large files and should not be tracked by git
+features/
+
+# Log files
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
