@@ -7,7 +7,7 @@ Challenge link: https://ochem.eu/static/challenge2025.do
 This repo reproduces the final submission using a stacking ensemble and
 final retraining on combined train + leaderboard data.
 
-## Pipeline Summary (Start -> Finish)
+## Pipeline Summary
 
 1. Load competition training data for all four tasks.
 2. Load precomputed features and align them to molecules by canonical SMILES.
@@ -15,7 +15,7 @@ final retraining on combined train + leaderboard data.
 4. Stack base predictions with a logistic regression meta-learner trained on
    leaderboard labels.
 5. Retrain base models on combined train + leaderboard data.
-6. Apply the saved stackers to final base predictions and write the submission.
+6. Apply the saved meta-learners to final base predictions and write the submission.
 
 ## Architecture (Concise Technical Report)
 
@@ -52,8 +52,8 @@ scaffold leakage. Fold models generate test predictions that are averaged
 per source.
 
 ### Stacking (Per Task)
-Logistic regression meta-learner is trained on leaderboard labels using
-base model predictions as features. One stacker is learned per task.
+A logistic regression meta-learner is trained on leaderboard labels using
+base model predictions as features. One meta-learner is saved per task.
 
 ### Final Training
 For the final submission:
@@ -65,7 +65,7 @@ For the final submission:
 ### Outputs
 Generated artifacts during a run:
 - Base models: `models/base/base_source*_{task}.joblib`
-- Stackers: `models/base/stacker_{task}.joblib`
+- Meta-learners: `models/base/stacker_{task}.joblib`
 - Final models: `models/final/final_source*_{task}.joblib`
 - Final submission: `output/submission_final.csv`
 
@@ -129,7 +129,7 @@ This runs:
 3. Final training on train + leaderboard, then submission generation
 
 Models are saved after training:
-- `models/base/` (base models + stackers)
+- `models/base/` (base models + meta-learners)
 - `models/final/` (final retrained models)
 
 ### 4) Final submission file
