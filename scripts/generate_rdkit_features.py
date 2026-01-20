@@ -34,74 +34,34 @@ def _standardize_smiles(smiles: pd.Series, label: str) -> List[str]:
 
 
 def _load_skfp():
+    """Load fingerprint classes from scikit-fingerprints."""
     try:
         from skfp.fingerprints import (
             ECFPFingerprint,
             PubChemFingerprint,
-            PhysiochemicalPropertiesFingerprint,
+            PhysicochemicalPropertiesFingerprint,
         )
-        return ECFPFingerprint, PubChemFingerprint, PhysiochemicalPropertiesFingerprint
+        return ECFPFingerprint, PubChemFingerprint, PhysicochemicalPropertiesFingerprint
     except ImportError:
-        try:
-            from skfp.fingerprints import (
-                ECFPFingerprint,
-                PubChemFingerprint,
-                PhysicochemicalPropertiesFingerprint as PhysiochemicalPropertiesFingerprint,
-            )
-            return ECFPFingerprint, PubChemFingerprint, PhysiochemicalPropertiesFingerprint
-        except ImportError as exc:
-            try:
-                from scikit_fingerprints.fingerprints import (
-                    ECFPFingerprint,
-                    PubChemFingerprint,
-                    PhysiochemicalPropertiesFingerprint,
-                )
-                return ECFPFingerprint, PubChemFingerprint, PhysiochemicalPropertiesFingerprint
-            except ImportError:
-                try:
-                    from scikit_fingerprints.fingerprints import (
-                        ECFPFingerprint,
-                        PubChemFingerprint,
-                        PhysicochemicalPropertiesFingerprint as PhysiochemicalPropertiesFingerprint,
-                    )
-                    return ECFPFingerprint, PubChemFingerprint, PhysiochemicalPropertiesFingerprint
-                except ImportError as exc2:
-                    raise ImportError(
-                        "scikit-fingerprints is required to generate features. "
-                        "Install with: pip install scikit-fingerprints"
-                    ) from exc2
+        raise ImportError(
+            "scikit-fingerprints >= 1.0.0 required. "
+            "Install with: pip install scikit-fingerprints"
+        )
 
 
 def _init_ecfp(ecfp_cls):
-    for kwargs in (
-        {'fp_size': ECFP_SIZE, 'radius': FP_RADIUS, 'n_jobs': -1},
-        {'n_bits': ECFP_SIZE, 'radius': FP_RADIUS, 'count': False},
-    ):
-        try:
-            return ecfp_cls(**kwargs)
-        except TypeError:
-            continue
-    return ecfp_cls()
+    """Initialize ECFP fingerprint calculator."""
+    return ecfp_cls(fp_size=ECFP_SIZE, radius=FP_RADIUS, n_jobs=-1)
 
 
 def _init_pubchem(pubchem_cls):
-    try:
-        return pubchem_cls(n_jobs=-1)
-    except TypeError:
-        return pubchem_cls()
+    """Initialize PubChem fingerprint calculator."""
+    return pubchem_cls(n_jobs=-1)
 
 
 def _init_physchem(physchem_cls):
-    for kwargs in (
-        {'fp_size': PHYSCHEM_SIZE, 'n_jobs': -1},
-        {'n_bits': PHYSCHEM_SIZE, 'count': False},
-        {'n_jobs': -1},
-    ):
-        try:
-            return physchem_cls(**kwargs)
-        except TypeError:
-            continue
-    return physchem_cls()
+    """Initialize PhysChem fingerprint calculator."""
+    return physchem_cls(fp_size=PHYSCHEM_SIZE, n_jobs=-1)
 
 
 def _to_numpy(matrix: np.ndarray) -> np.ndarray:

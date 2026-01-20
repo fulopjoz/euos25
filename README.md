@@ -143,19 +143,9 @@ Expected columns:
 - `Fluorescence(340/450)`
 - `Fluorescence(>480)`
 
-Submit this file to the competition:
+Submited file to the competition:
 - `output/submission_final.csv`
 
-Optional format check (no labels):
-```bash
-python - <<'PY'
-import pandas as pd
-df = pd.read_csv('output/submission_final.csv')
-print(df.shape)
-print(df.columns.tolist())
-print(df.min().min(), df.max().max())
-PY
-```
 
 ## Folder Structure
 
