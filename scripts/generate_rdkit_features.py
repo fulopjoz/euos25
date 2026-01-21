@@ -39,9 +39,9 @@ def _load_skfp():
         from skfp.fingerprints import (
             ECFPFingerprint,
             PubChemFingerprint,
-            PhysicochemicalPropertiesFingerprint,
+            PhysiochemicalPropertiesFingerprint,
         )
-        return ECFPFingerprint, PubChemFingerprint, PhysicochemicalPropertiesFingerprint
+        return ECFPFingerprint, PubChemFingerprint, PhysiochemicalPropertiesFingerprint
     except ImportError:
         raise ImportError(
             "scikit-fingerprints >= 1.0.0 required. "
